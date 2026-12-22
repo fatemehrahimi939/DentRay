@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DentRay | نمونه آزمایشی پنل مرکز رادیولوژی</title>
+<style>
+:root{
+  --ink:#55565C; --ink-strong:#35363B; --muted:#85858D;
+  --pink:#B96D83; --pink-dark:#A85B72; --pink-soft:#F4DCE3;
+  --gray:#E2E2E5; --gray-soft:#F4F4F6; --paper:#FFFFFF;
+  --line:#E7E5E8; --green:#347C62; --green-soft:#E5F3ED;
+  --purple:#756AA6; --purple-soft:#EFECF8;
+  --shadow:0 8px 28px rgba(54,48,57,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#F1F1F3;color:var(--ink-strong);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1500px;margin:18px auto;padding:0 18px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;min-height:calc(100vh - 36px)}
+.sidebar,.topbar,.panel,.stat,.modal-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.sidebar{padding:22px 14px;display:flex;flex-direction:column;min-height:calc(100vh - 36px);position:sticky;top:18px;align-self:start}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 25px;border-bottom:1px solid var(--line)}
+.tooth{width:38px;height:38px;border-radius:13px;background:var(--pink-soft);display:grid;place-items:center;color:var(--ink);padding:7px}.tooth-mark{width:100%;height:100%;display:block}
+.brand strong{display:block;font-size:19px;letter-spacing:.2px;color:var(--ink-strong)}
+.brand small{color:var(--muted);font-size:10px}
+.nav{display:grid;gap:7px;margin-top:22px}
+.nav button{border:0;background:transparent;color:var(--ink);text-align:right;padding:13px 12px;border-radius:12px;display:flex;align-items:center;gap:11px}
+.nav button .ico{width:23px;text-align:center;font-size:17px}
+.nav button.active,.nav button:hover{background:var(--pink-soft);color:var(--pink-dark);font-weight:bold}
+.side-note{margin-top:auto;padding:18px 10px 5px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.9}
+.main{min-width:0}
+.topbar{padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.top-left{display:flex;align-items:center;gap:12px}
+.search-mini{width:min(340px,36vw);border:1px solid var(--line);background:var(--gray-soft);padding:10px 13px;border-radius:12px;color:var(--muted)}
+.profile{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gray);color:var(--ink);font-weight:bold}
+.profile small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.mobile-brand{display:none}
+.content-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 2px 14px}
+h1{font-size:23px;margin:0 0 7px;color:var(--ink-strong)}
+.sub{color:var(--muted);font-size:12px;line-height:1.8}
+.btn{border:1px solid transparent;border-radius:11px;padding:11px 15px;background:var(--pink);color:white;font-weight:bold;box-shadow:0 4px 12px #b96d8324}
+.btn:hover{background:var(--pink-dark)}
+.btn.secondary{background:white;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.soft{background:var(--pink-soft);color:var(--pink-dark);box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.stat{padding:16px 17px;border-radius:15px;box-shadow:none}
+.stat .label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.stat .num{font-size:25px;font-weight:bold;color:var(--ink-strong);margin-top:12px}
+.stat .hint{font-size:11px;color:var(--muted);margin-top:5px}
+.stat.pink{background:#FBF2F5;border-color:#F0DCE3}
+.stat.gray{background:#F3F3F5}
+.stat.green{background:#EFF7F3;border-color:#DCEDE5}
+.stat.lilac{background:#F3F1F8;border-color:#E5E1F0}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:14px;align-items:start}
+.panel{padding:18px;border-radius:16px;min-width:0}
+.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.panel-title h2{font-size:16px;margin:0;color:var(--ink-strong)}
+.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:bold}
+.pill.ready{background:var(--green-soft);color:var(--green)}
+.pill.review{background:var(--purple-soft);color:var(--purple)}
+.pill.wait{background:var(--pink-soft);color:var(--pink-dark)}
+.toolbar{display:flex;gap:8px;margin-bottom:13px}
+.field{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink-strong);width:100%;outline:none}
+.field:focus{border-color:var(--pink);box-shadow:0 0 0 3px #b96d8317}
+.toolbar .field{flex:1}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:590px}
+th{text-align:right;font-size:11px;color:var(--muted);font-weight:normal;background:#F7F7F8;padding:12px 10px}
+td{padding:13px 10px;border-bottom:1px solid #F0EFF1;font-size:12px;white-space:nowrap}
+tr[data-order]{cursor:pointer}
+tr[data-order]:hover{background:#FCF7F9}
+tr.selected{background:#FBF0F4}
+.patient-name{font-weight:bold;color:var(--ink-strong)}
+.small-muted{font-size:11px;color:var(--muted);margin-top:4px}
+.row-action{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 8px;color:var(--ink)}
+.detail-stack{display:grid;gap:10px}
+.detail-item{background:var(--gray-soft);border-radius:12px;padding:12px}
+.detail-item .k{font-size:11px;color:var(--muted);margin-bottom:7px}
+.detail-item .v{font-size:13px;font-weight:bold;color:var(--ink-strong)}
+.detail-images{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.xray{height:60px;border-radius:8px;background:linear-gradient(135deg,#24252a,#777980 55%,#292a30);display:grid;place-items:center;color:#ddd;font-size:11px;border:2px solid #3b3c42}
+.detail-actions{display:flex;gap:8px;margin-top:12px}
+.detail-actions .btn{flex:1}
+.view{display:none}
+.view.active{display:block}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-panel{max-width:980px;margin:0 auto}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 22px}
+.step{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:10px;border-radius:12px;background:#F7F7F8}
+.step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gray);color:var(--ink);font-weight:bold}
+.step.active{background:var(--pink-soft);color:var(--pink-dark);font-weight:bold}
+.step.active .n{background:var(--pink);color:white}
+.step.done .n{background:var(--green-soft);color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group label{display:block;font-size:12px;color:var(--ink);margin-bottom:7px}
+.form-group.full{grid-column:1/-1}
+.inline-search{display:flex;gap:8px}
+.hint-box{background:#F8F7F8;border:1px dashed #D9D6DA;padding:15px;border-radius:12px;color:var(--muted);line-height:1.9;font-size:12px}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap}
+.choice{border:1px solid var(--line);border-radius:10px;background:white;padding:10px 13px;color:var(--ink)}
+.choice.selected{border-color:var(--pink);background:#FBF0F4;color:var(--pink-dark);font-weight:bold}
+.upload{border:1.5px dashed #D3CDD2;background:#FAF9FA;border-radius:14px;padding:24px;text-align:center;color:var(--muted);line-height:1.9}
+.upload strong{display:block;color:var(--ink);margin-bottom:4px}
+.form-footer{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.success{display:none;text-align:center;padding:40px 20px}
+.success.show{display:block}
+.success-icon{width:58px;height:58px;background:var(--green-soft);color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:28px;margin:0 auto 15px}
+.toast{position:fixed;bottom:20px;left:20px;background:#35363B;color:#fff;padding:12px 16px;border-radius:11px;box-shadow:var(--shadow);display:none;z-index:10}
+.toast.show{display:block}
+.bottom-nav{display:none}
+@media(max-width:1050px){
+ .app{grid-template-columns:190px minmax(0,1fr);gap:12px;padding:0 12px}
+ .layout{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sidebar{padding:18px 10px}
+}
+@media(max-width:700px){
+ body{font-size:13px;background:#F6F5F6}
+ .app{display:block;margin:0;padding:0;min-height:100vh}
+ .sidebar{display:none}
+ .topbar{border-radius:0 0 16px 16px;margin-bottom:12px;padding:12px 14px}
+ .search-mini{display:none}
+ .profile div:last-child{display:none}
+ .mobile-brand{display:flex;align-items:center;gap:8px;font-weight:bold}
+ .mobile-brand .tooth{width:32px;height:32px;padding:6px}
+ .content{padding:0 12px 82px}
+ .content-head{align-items:flex-start;margin-top:15px}
+ h1{font-size:20px}
+ .content-head .btn{padding:10px 11px;font-size:12px}
+ .stats{gap:8px;margin:12px 0}
+ .stat{padding:12px;border-radius:13px}
+ .stat .num{font-size:22px;margin-top:8px}
+ .stat .label{font-size:11px}
+ .panel{padding:14px;border-radius:14px}
+ .layout{display:flex;flex-direction:column}
+ .layout>.panel{width:100%}
+ .toolbar{flex-direction:column}
+ .table-wrap{margin:0 -4px}
+ table{min-width:560px}
+ .order-grid,.form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
+ .stepper{gap:4px}
+ .step{display:block;text-align:center;padding:10px 4px;font-size:12px;line-height:1.7;min-height:104px}
+ .step .n{margin:0 auto 8px;width:30px;height:30px;font-size:13px}
+ .form-footer .btn{flex:1}
+ .bottom-nav{display:flex;position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}
+ .bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:12px;display:grid;gap:6px;justify-items:center;min-width:64px;padding:4px 5px}
+ .bottom-nav button.active{color:var(--pink-dark);font-weight:bold}
+ .bottom-nav span{font-size:21px;line-height:1.2}
+ .detail-actions{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="tooth"><svg class="tooth-mark" viewBox="0 0 48 48" aria-hidden="true">
+  <path d="M15.2 8.5c-5.2 0-8.4 4.1-8.4 9.8 0 5.2 2.8 8.7 4.5 12.2 1.6 3.3 2.1 9.1 5.2 9.1 2.4 0 2.4-5.2 4.2-8.4.8-1.4 1.8-2.1 3.3-2.1s2.5.7 3.3 2.1c1.8 3.2 1.8 8.4 4.2 8.4 3.1 0 3.6-5.8 5.2-9.1 1.7-3.5 4.5-7 4.5-12.2 0-5.7-3.2-9.8-8.4-9.8-3.5 0-5.8 2.2-8.8 2.2s-5.3-2.2-8.8-2.2Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.5 11.2c3.1 1.5 4.4 4.1 4.2 7.2" fill="none" stroke="#B96D83" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M22.8 17.2h7.4" fill="none" stroke="#B96D83" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+</svg></div><div><strong>DentRay</strong><small>مرکز رادیولوژی</small></div></div>
+    <nav class="nav">
+      <button class="active" data-view="dashboard"><span class="ico">⌂</span>داشبورد</button>
+      <button data-view="new-order"><span class="ico">＋</span>سفارش جدید</button>
+      <button data-view="patients"><span class="ico">♙</span>بیماران</button>
+      <button data-view="reports"><span class="ico">▤</span>گزارش‌ها</button>
+      <button data-view="settings"><span class="ico">⚙</span>تنظیمات</button>
+    </nav>
+    <div class="side-note">تصویربرداری دقیق،<br>تشخیص مطمئن <span style="color:var(--pink)">♡</span><br><br><small>نمونه آزمایشی رابط کاربری</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="mobile-brand"><div class="tooth"><svg class="tooth-mark" viewBox="0 0 48 48" aria-hidden="true">
+  <path d="M15.2 8.5c-5.2 0-8.4 4.1-8.4 9.8 0 5.2 2.8 8.7 4.5 12.2 1.6 3.3 2.1 9.1 5.2 9.1 2.4 0 2.4-5.2 4.2-8.4.8-1.4 1.8-2.1 3.3-2.1s2.5.7 3.3 2.1c1.8 3.2 1.8 8.4 4.2 8.4 3.1 0 3.6-5.8 5.2-9.1 1.7-3.5 4.5-7 4.5-12.2 0-5.7-3.2-9.8-8.4-9.8-3.5 0-5.8 2.2-8.8 2.2s-5.3-2.2-8.8-2.2Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.5 11.2c3.1 1.5 4.4 4.1 4.2 7.2" fill="none" stroke="#B96D83" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M22.8 17.2h7.4" fill="none" stroke="#B96D83" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+</svg></div><span>DentRay</span></div>
+      <input class="search-mini" id="globalSearch" placeholder="جست‌وجوی بیمار، کد ملی یا شماره موبایل…">
+      <div class="top-left">
+        <button class="row-action" id="notifyBtn" title="اعلان‌ها">♧ <span style="color:var(--pink)">●</span></button>
+        <div class="profile"><div class="avatar">ر</div><div><b>کارشناس رادیولوژی</b><small>مرکز رادیولوژی نیکان</small></div></div>
+      </div>
+    </header>
+    <div class="content">
+      <section class="view active" id="view-dashboard">
+        <div class="content-head">
+          <div><h1>سلام، کارشناس عزیز 👋</h1><div class="sub">به پنل مرکز رادیولوژی نیکان خوش آمدید.</div></div>
+          <button class="btn" data-go="new-order">＋ ثبت سفارش جدید</button>
+        </div>
+        <div class="stats">
+          <div class="stat pink"><div class="label">در انتظار بررسی <span>◷</span></div><div class="num" id="waitingCount">۲</div><div class="hint">سفارش نیازمند پیگیری</div></div>
+          <div class="stat gray"><div class="label">در حال انجام <span>◴</span></div><div class="num" id="processingCount">۱</div><div class="hint">نتیجه هنوز کامل نیست</div></div>
+          <div class="stat green"><div class="label">تکمیل‌شده <span>✓</span></div><div class="num" id="readyCount">۲۰</div><div class="hint">نتیجه بارگذاری شده</div></div>
+          <div class="stat lilac"><div class="label">کل سفارش‌ها <span>▤</span></div><div class="num" id="totalCount">۲۳</div><div class="hint">در این نمونه آزمایشی</div></div>
+        </div>
+        <div class="layout">
+          <div class="panel">
+            <div class="panel-title"><h2>آخرین سفارش‌ها</h2><span class="sub">برای دیدن جزئیات، روی ردیف بزنید</span></div>
+            <div class="toolbar"><input class="field" id="orderSearch" placeholder="جست‌وجو با نام، کد ملی یا موبایل…"><button class="btn secondary" id="clearSearch">پاک کردن</button></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>بیمار</th><th>نوع تصویربرداری</th><th>پزشک درخواست‌کننده</th><th>تاریخ</th><th>وضعیت</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table>
+            </div>
+          </div>
+          <aside class="panel" id="detailPanel">
+            <div class="panel-title"><h2>جزئیات سفارش</h2><span class="pill ready" id="detailStatus">تکمیل‌شده</span></div>
+            <div id="detailContent"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-new-order">
+        <div class="content-head"><div><h1>ثبت سفارش جدید</h1><div class="sub">ثبت سریع پرونده؛ بدون ورود دوباره اطلاعات تکراری.</div></div><button class="btn secondary" data-go="dashboard">بازگشت به داشبورد</button></div>
+        <div class="panel form-panel">
+          <div class="stepper" id="stepper">
+            <div class="step active"><div class="n">۱</div>اطلاعات بیمار</div>
+            <div class="step"><div class="n">۲</div>پزشک</div>
+            <div class="step"><div class="n">۳</div>نسخه و تصویربرداری</div>
+            <div class="step"><div class="n">۴</div>تأیید نهایی</div>
+          </div>
+          <div id="formStep1">
+            <div class="panel-title"><h2>جست‌وجو یا ثبت بیمار</h2><span class="sub">ابتدا کد ملی یا موبایل را بررسی کنید</span></div>
+            <div class="form-grid">
+              <div class="form-group full"><label>جست‌وجوی بیمار موجود</label><div class="inline-search"><input class="field" id="patientLookup" placeholder="کد ملی یا شماره موبایل"><button class="btn" id="lookupBtn">جست‌وجو</button></div></div>
+              <div class="form-group"><label>نام</label><input class="field" id="patientFirst" placeholder="نام بیمار"></div>
+              <div class="form-group"><label>نام خانوادگی</label><input class="field" id="patientLast" placeholder="نام خانوادگی"></div>
+              <div class="form-group"><label>کد ملی</label><input class="field" id="patientNational" inputmode="numeric" placeholder="۱۰ رقم"></div>
+              <div class="form-group"><label>شماره موبایل</label><input class="field" id="patientMobile" inputmode="tel" placeholder="۰۹۱۲…"></div>
+              <div class="form-group full"><div class="hint-box" id="lookupMessage">اگر بیمار از قبل ثبت شده باشد، اطلاعاتش نمایش داده می‌شود؛ در غیر این صورت می‌توانید بیمار جدید اضافه کنید.</div></div>
+            </div>
+          </div>
+          <div id="formStep2" hidden>
+            <div class="panel-title"><h2>انتخاب پزشک درخواست‌کننده</h2><span class="sub">پزشک می‌تواند عضو DentRay نباشد.</span></div>
+            <div class="form-grid">
+              <div class="form-group full"><label>جست‌وجوی پزشک</label><input class="field" id="doctorLookup" placeholder="نام و نام خانوادگی پزشک"></div>
+              <div class="form-group full"><label>پزشکان پیشنهادی</label><div class="choice-row" id="doctorChoices"><button class="choice selected" data-doctor="دکتر سمیعی">دکتر سمیعی</button><button class="choice" data-doctor="دکتر کریمی">دکتر کریمی</button><button class="choice" data-doctor="پزشک مهمان">پزشک در سامانه نیست</button></div></div>
+              <div class="form-group full" id="guestDoctorWrap" hidden><label>نام پزشک مهمان</label><input class="field" id="guestDoctor" placeholder="نام پزشک روی نسخه"></div>
+              <div class="form-group full"><div class="hint-box">اگر پزشک هنوز حساب کاربری نداشته باشد، پرونده به‌عنوان پزشک مهمان ثبت می‌شود و بعداً پس از تأیید هویت می‌تواند به حسابش متصل شود.</div></div>
+            </div>
+          </div>
+          <div id="formStep3" hidden>
+            <div class="panel-title"><h2>نسخه و نوع تصویربرداری</h2><span class="sub">نسخه را بارگذاری کنید؛ لازم نیست متن آن را دوباره تایپ کنید.</span></div>
+            <div class="form-grid">
+              <div class="form-group full"><label>تصویر یا فایل نسخه</label><div class="upload"><strong>＋ انتخاب تصویر نسخه</strong>فایل نمونه را انتخاب کنید یا این بخش را برای ماکت نادیده بگیرید.<br><input type="file" id="prescriptionFile" accept="image/*,.pdf"></div></div>
+              <div class="form-group"><label>نوع تصویربرداری</label><select class="field" id="imagingType"><option>پانوراما</option><option>CBCT</option><option>پری‌اپیکال</option><option>سفالومتری</option><option>بایت‌وینگ</option><option>سایر</option></select></div>
+              <div class="form-group"><label>تاریخ سفارش</label><input class="field" type="date" id="orderDate"></div>
+              <div class="form-group full"><div class="hint-box">نتیجه تصویربرداری را می‌توانید بعداً از جزئیات سفارش بارگذاری کنید؛ امکان افزودن تصویر، فایل یا لینک در مرحله بعدی محصول فراهم می‌شود.</div></div>
+            </div>
+          </div>
+          <div id="formStep4" hidden>
+            <div class="panel-title"><h2>بررسی اطلاعات پیش از ثبت</h2></div>
+            <div class="detail-stack" id="confirmation"></div>
+            <div class="hint-box" style="margin-top:12px">این نمونه، اطلاعات را فقط در همین صفحه نگه می‌دارد؛ هنوز به پایگاه داده یا سامانه واقعی وصل نیست.</div>
+          </div>
+          <div class="success" id="successState"><div class="success-icon">✓</div><h2>سفارش آزمایشی ثبت شد</h2><p class="sub">پرونده به فهرست نمونه اضافه شد. این ثبت فقط در همین مرورگر و تا زمان بارگذاری مجدد صفحه برقرار است.</p><button class="btn" id="backDashboard">بازگشت به داشبورد</button></div>
+          <div class="form-footer" id="formFooter"><button class="btn secondary" id="prevStep">مرحله قبل</button><button class="btn" id="nextStep">مرحله بعد ←</button></div>
+        </div>
+      </section>
+      <section class="view" id="view-patients">
+        <div class="content-head"><div><h1>بیماران</h1><div class="sub">فهرست نمونه بیماران ثبت‌شده در این مرکز.</div></div><button class="btn" data-go="new-order">＋ ثبت سفارش</button></div>
+        <div class="panel"><div class="toolbar"><input class="field" id="patientSearch" placeholder="جست‌وجوی نام یا موبایل…"></div><div class="table-wrap"><table><thead><tr><th>نام بیمار</th><th>کد ملی نمایشی</th><th>شماره موبایل</th><th>آخرین تصویربرداری</th><th>عملیات</th></tr></thead><tbody id="patientsBody"></tbody></table></div></div>
+      </section>
+      <section class="view" id="view-reports">
+        <div class="content-head"><div><h1>گزارش‌ها</h1><div class="sub">خلاصه فعالیت مرکز در نمونه آزمایشی.</div></div></div>
+        <div class="stats"><div class="stat pink"><div class="label">سفارش‌های امروز</div><div class="num">۱۲</div></div><div class="stat gray"><div class="label">میانگین زمان ثبت</div><div class="num">۲ دقیقه</div></div><div class="stat green"><div class="label">نتایج آماده</div><div class="num">۲۰</div></div><div class="stat lilac"><div class="label">پزشکان درخواست‌کننده</div><div class="num">۸</div></div></div>
+        <div class="panel"><h2>گزارش نمونه</h2><p class="sub">در نسخه واقعی، گزارش‌ها از داده‌های ثبت‌شده مرکز محاسبه می‌شوند و فقط مدیران مجاز به آن‌ها دسترسی خواهند داشت.</p></div>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="content-head"><div><h1>تنظیمات مرکز</h1><div class="sub">اطلاعات و تنظیمات نمایشی حساب مرکز.</div></div></div>
+        <div class="panel form-panel"><div class="form-grid"><div class="form-group"><label>نام مرکز</label><input class="field" value="مرکز رادیولوژی نیکان"></div><div class="form-group"><label>مدیر مرکز</label><input class="field" value="کارشناس رادیولوژی"></div><div class="form-group full"><label>رنگ تأکیدی</label><div class="choice-row"><button class="choice selected">صورتی چرک</button><button class="choice">طوسی زغالی</button><button class="choice">طوسی روشن</button></div></div><div class="form-group full"><div class="hint-box">در نسخه واقعی، مدیریت اپراتورها، مجوزها، امنیت حساب و اعلان‌ها نیز به این بخش اضافه می‌شود.</div></div></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<nav class="bottom-nav">
+  <button class="active" data-view="dashboard"><span>⌂</span>خانه</button>
+  <button data-view="new-order"><span>＋</span>سفارش جدید</button>
+  <button data-view="patients"><span>♙</span>بیماران</button>
+  <button data-view="settings"><span>⚙</span>تنظیمات</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const orders = [
+ {id:1,name:"فاطمه احمدی",national:"۱۲۳۴۵۶۷۸۹۰",mobile:"۰۹۱۲۱۲۳۴۵۶۷",type:"CBCT",doctor:"دکتر سمیعی",date:"۱۴۰۵/۰۷/۲۷",status:"تکمیل‌شده",kind:"ready"},
+ {id:2,name:"علی رضایی",national:"۲۳۴۵۶۷۸۹۰۱",mobile:"۰۹۱۲۲۲۲۳۳۴۴",type:"پانوراما",doctor:"دکتر کریمی",date:"۱۴۰۵/۰۷/۲۷",status:"در انتظار بررسی",kind:"wait"},
+ {id:3,name:"مریم رضایی",national:"۳۴۵۶۷۸۹۰۱۲",mobile:"۰۹۱۲۳۳۳۴۴۵۵",type:"CBCT",doctor:"دکتر سمیعی",date:"۱۴۰۵/۰۷/۲۶",status:"در حال انجام",kind:"review"},
+ {id:4,name:"حسین کریمی",national:"۴۵۶۷۸۹۰۱۱۲",mobile:"۰۹۱۲۴۴۴۵۵۶۶",type:"پانوراما",doctor:"دکتر رضایی",date:"۱۴۰۵/۰۷/۲۵",status:"تکمیل‌شده",kind:"ready"},
+ {id:5,name:"نازنین قاسمی",national:"۵۶۷۸۹۰۱۲۳۴",mobile:"۰۹۱۲۵۵۵۶۶۷۷",type:"سفالومتری",doctor:"دکتر احمدی",date:"۱۴۰۵/۰۷/۲۴",status:"در حال انجام",kind:"review"}
+];
+let selectedId=1, step=1, chosenDoctor="دکتر سمیعی";
+const $=id=>document.getElementById(id);
+const fa = n => String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function statusPill(o){return `<span class="pill ${o.kind}">${o.status}</span>`}
+function renderOrders(filter=""){
+ const body=$("ordersBody"); body.innerHTML="";
+ const f=filter.trim().toLowerCase();
+ const filtered=orders.filter(o=>[o.name,o.national,o.mobile,o.doctor,o.type].some(v=>v.toLowerCase().includes(f)));
+ filtered.forEach(o=>{
+  const tr=document.createElement("tr");tr.dataset.order=o.id;if(o.id===selectedId)tr.classList.add("selected");
+  tr.innerHTML=`<td><div class="patient-name">${o.name}</div><div class="small-muted">کد ملی: ${o.national.slice(0,4)}••••••</div></td><td>${o.type}</td><td>${o.doctor}</td><td>${o.date}</td><td>${statusPill(o)}</td><td><button class="row-action">جزئیات ←</button></td>`;
+  tr.addEventListener("click",()=>{selectedId=o.id;renderOrders($("orderSearch").value);renderDetail(o.id)});
+  body.appendChild(tr);
+ });
+ if(!filtered.length) body.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:25px">موردی پیدا نشد.</td></tr>';
+}
+function renderDetail(id){
+ const o=orders.find(x=>x.id===id)||orders[0];$("detailStatus").className=`pill ${o.kind}`;$("detailStatus").textContent=o.status;
+ o.results=o.results||{links:[],files:[],images:[]};o.doctorNote=o.doctorNote||"";
+ $("detailContent").innerHTML=`
+ <div class="detail-stack">
+  <div class="detail-item"><div class="k">بیمار</div><div class="v">${o.name}</div><div class="small-muted">کد ملی: ${o.national.slice(0,4)}•••••• · موبایل: ${o.mobile.slice(0,5)}••••••</div></div>
+  <div class="detail-item"><div class="k">پزشک درخواست‌کننده</div><div class="v">${o.doctor}</div></div>
+  <div class="detail-item"><div class="k">نوع تصویربرداری · تاریخ</div><div class="v">${o.type} · ${o.date}</div></div>
+  <div class="detail-item"><div class="k">یادداشت برای پزشک <span class="small-muted">(اختیاری)</span></div><div class="small-muted">اگر نکته خاصی درباره نسخه یا تصویربرداری وجود دارد، برای پزشک بنویسید.</div><textarea class="field" id="doctorNote" rows="3" placeholder="توضیح یا نکته‌ای درباره نسخه..." style="width:100%;resize:vertical;margin-top:9px">${o.doctorNote}</textarea><button class="btn secondary" id="saveNote" style="margin-top:8px">ثبت یادداشت</button></div>
+  <div class="detail-item"><div class="k">نتایج تصویربرداری</div><div class="small-muted">لینک، فایل و تصاویر می‌توانند هم‌زمان ثبت شوند.</div><div id="resultSummary" style="margin-top:10px"></div>
+    <div class="form-group" style="margin-top:12px"><label>لینک مشاهده نتیجه</label><input class="field" id="resultLink" placeholder="https://..."></div>
+    <div class="form-group" style="margin-top:12px"><label>فایل‌ها (ZIP / PDF و ...)</label><input class="field" id="resultFiles" type="file" multiple></div>
+    <div class="form-group" style="margin-top:12px"><label>تصاویر (JPG / PNG)</label><input class="field" id="resultImages" type="file" accept="image/*" multiple></div>
+    <button class="btn" style="margin-top:12px" id="saveResults">ثبت موارد انتخاب‌شده</button>
+  </div>
+  <div class="detail-actions"><button class="btn secondary" id="changeStatus">تغییر وضعیت</button></div>
+ </div>`;
+ const summary=()=>{const r=o.results;$("resultSummary").innerHTML=`<div class="small-muted">لینک: ${r.links.length} · فایل: ${r.files.length} · تصویر: ${r.images.length}</div>${r.links.map(x=>`<div style="margin-top:6px"><a href="${x}" target="_blank" rel="noopener">باز کردن لینک نتیجه</a></div>`).join("")}${r.files.map(x=>`<div class="pill ready" style="margin-top:6px">${x}</div>`).join("")}${r.images.map(x=>`<div class="pill ready" style="margin-top:6px">${x}</div>`).join("")}`};
+ summary();
+ $("saveNote").onclick=()=>{o.doctorNote=$("doctorNote").value.trim();toast("یادداشت برای پزشک ثبت شد.");};
+ $("saveResults").onclick=()=>{
+  const link=$("resultLink").value.trim();if(link&&!o.results.links.includes(link))o.results.links.push(link);
+  [...$("resultFiles").files].forEach(f=>{if(!o.results.files.includes(f.name))o.results.files.push(f.name)});
+  [...$("resultImages").files].forEach(f=>{if(!o.results.images.includes(f.name))o.results.images.push(f.name)});
+  renderDetail(o.id);toast("موارد نتیجه در نمونه ثبت شد.");
+ };
+ $("changeStatus").onclick=()=>{const kinds=["wait","review","ready"],labels=["در انتظار بررسی","در حال انجام","تکمیل‌شده"];let i=kinds.indexOf(o.kind);i=(i+1)%3;o.kind=kinds[i];o.status=labels[i];renderOrders($("orderSearch").value);renderDetail(o.id);toast("وضعیت نمونه سفارش تغییر کرد.");};
+}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function showView(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+ if(name==="patients")renderPatients();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.go);if(b.dataset.go==="new-order")resetForm()}));
+$("orderSearch").addEventListener("input",e=>renderOrders(e.target.value));
+$("clearSearch").onclick=()=>{$("orderSearch").value="";renderOrders();};
+$("globalSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){showView("dashboard");$("orderSearch").value=e.target.value;renderOrders(e.target.value)}});
+$("notifyBtn").onclick=()=>toast("اعلان جدیدی در این نمونه وجود ندارد.");
+function renderPatients(){
+ const q=($("patientSearch")?.value||"").toLowerCase();const seen=new Map();
+ orders.forEach(o=>{if(!seen.has(o.name))seen.set(o.name,o)});
+ const body=$("patientsBody");body.innerHTML="";
+ [...seen.values()].filter(o=>(o.name+o.mobile).toLowerCase().includes(q)).forEach(o=>{
+ const tr=document.createElement("tr");tr.innerHTML=`<td class="patient-name">${o.name}</td><td>${o.national.slice(0,4)}••••••</td><td>${o.mobile.slice(0,5)}••••••</td><td>${o.type} · ${o.date}</td><td><button class="row-action">مشاهده سفارش</button></td>`;
+ tr.querySelector("button").onclick=()=>{selectedId=o.id;showView("dashboard");renderOrders();renderDetail(o.id)};body.appendChild(tr);
+ });
+}
+$("patientSearch").addEventListener("input",renderPatients);
+$("orderDate").value=new Date().toISOString().slice(0,10);
+$("lookupBtn").onclick=()=>{
+ const key=$("patientLookup").value.trim();const found=orders.find(o=>o.national===key||o.mobile===key);
+ if(found){const parts=found.name.split(" ");$("patientFirst").value=parts[0];$("patientLast").value=parts.slice(1).join(" ");$("patientNational").value=found.national;$("patientMobile").value=found.mobile;$("lookupMessage").textContent="بیمار در نمونه پیدا شد؛ اطلاعات از پرونده موجود پر شد."}
+ else $("lookupMessage").textContent="بیماری با این کد یا شماره پیدا نشد؛ در صورت نیاز اطلاعات بیمار جدید را وارد کنید.";
+};
+document.querySelectorAll("[data-doctor]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-doctor]").forEach(x=>x.classList.toggle("selected",x===b));chosenDoctor=b.dataset.doctor;
+ $("guestDoctorWrap").hidden=chosenDoctor!=="پزشک مهمان";
+});
+$("doctorLookup").addEventListener("input",e=>{
+ const val=e.target.value.trim();if(!val)return;
+ document.querySelectorAll("[data-doctor]").forEach(b=>b.classList.toggle("selected",b.dataset.doctor.includes(val)));
+});
+function resetForm(){step=1;$("successState").classList.remove("show");$("formFooter").style.display="flex";document.querySelectorAll("#formStep1,#formStep2,#formStep3,#formStep4").forEach((el,i)=>el.hidden=i!==0);updateStepper();$("patientLookup").value="";$("patientFirst").value="";$("patientLast").value="";$("patientNational").value="";$("patientMobile").value="";$("lookupMessage").textContent="اگر بیمار از قبل ثبت شده باشد، اطلاعاتش نمایش داده می‌شود؛ در غیر این صورت می‌توانید بیمار جدید اضافه کنید."}
+function updateStepper(){document.querySelectorAll(".stepper .step").forEach((el,i)=>{el.classList.toggle("active",i===step-1);el.classList.toggle("done",i<step-1)});$("prevStep").style.visibility=step===1?"hidden":"visible";$("nextStep").textContent=step===4?"ثبت سفارش آزمایشی":"مرحله بعد ←";}
+function goStep(n){
+ step=n;["formStep1","formStep2","formStep3","formStep4"].forEach((id,i)=>$(id).hidden=i!==step-1);updateStepper();
+ if(step===4){
+  const name=($("patientFirst").value+" "+$("patientLast").value).trim()||"بیمار نمونه";
+  const doc=chosenDoctor==="پزشک مهمان"?($("guestDoctor").value||"پزشک مهمان"):chosenDoctor;
+  $("confirmation").innerHTML=`<div class="detail-item"><div class="k">بیمار</div><div class="v">${name}</div><div class="small-muted">کد ملی: ${$("patientNational").value||"ثبت نشده"} · موبایل: ${$("patientMobile").value||"ثبت نشده"}</div></div><div class="detail-item"><div class="k">پزشک درخواست‌کننده</div><div class="v">${doc}</div></div><div class="detail-item"><div class="k">نسخه و تصویربرداری</div><div class="v">${$("imagingType").value} · ${$("orderDate").value}</div><div class="small-muted">${$("prescriptionFile").files[0]?.name||"فایلی در ماکت بارگذاری نشده"}</div></div>`;
+ }
+}
+$("nextStep").onclick=()=>{
+ if(step===1){
+  if(!$("patientFirst").value.trim()||!$("patientLast").value.trim()){toast("لطفاً نام و نام خانوادگی بیمار را وارد کنید.");return}
+  if($("patientNational").value.trim()&&!/^\d{10}$/.test($("patientNational").value.trim())){toast("کد ملی باید ۱۰ رقم باشد.");return}
+  goStep(2);
+ }else if(step<4)goStep(step+1);else{
+  const name=($("patientFirst").value+" "+$("patientLast").value).trim();
+  const doc=chosenDoctor==="پزشک مهمان"?($("guestDoctor").value||"پزشک مهمان"):chosenDoctor;
+  const d={id:Math.max(...orders.map(o=>o.id))+1,name,national:$("patientNational").value||"ثبت نشده",mobile:$("patientMobile").value||"ثبت نشده",type:$("imagingType").value,doctor:doc,date:$("orderDate").value.replaceAll("-","/"),status:"در انتظار بررسی",kind:"wait"};
+  orders.unshift(d);$("totalCount").textContent=fa(Number($("totalCount").textContent.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)))+1);$("waitingCount").textContent=fa(Number($("waitingCount").textContent.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)))+1);
+  $("formStep4").hidden=true;$("formFooter").style.display="none";$("successState").classList.add("show");renderOrders();selectedId=d.id;renderDetail(d.id);
+ }
+};
+$("prevStep").onclick=()=>{if(step>1)goStep(step-1)};
+$("backDashboard").onclick=()=>{showView("dashboard");renderOrders();renderDetail(selectedId)};
+renderOrders();renderDetail(selectedId);updateStepper();
+</script>
+</body>
+</html>
