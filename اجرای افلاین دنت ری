@@ -1,0 +1,26 @@
+const C = 'dentray-demo-v1';
+
+const A = [
+  './',
+  './index.html',
+  './login.html',
+  './manifest.webmanifest',
+  './dentray_doctor_panel_v4.html',
+  './dentray_patient_panel_v2.html',
+  './dentray_radiology_prototype_v5.html',
+  './dentray-icon.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(C).then(cache => cache.addAll(A))
+  );
+});
+
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request).then(response => {
+      return response || fetch(event.request);
+    })
+  );
+});
